@@ -18,9 +18,29 @@ return {
 		picker = {
 			enabled = true,
 			sources = {
+				files = {
+					-- hidden = true adds --hidden to fd; ignored = false keeps
+					-- gitignore filtering, so node_modules/ stays hidden
+					hidden = true,
+					ignored = false,
+					exclude = { ".git" },
+				},
+				grep = {
+					hidden = true,
+					ignored = false,
+					exclude = { ".git" },
+				},
+				grep_word = {
+					-- grep finder hard-codes --glob=!.git, no exclude needed
+					hidden = true,
+					ignored = false,
+				},
 				explorer = {
 					jump = { close = true },
 					layout = { preset = "vertical" },
+					hidden = true,
+					ignored = false,
+					exclude = { ".git/" },
 				},
 				git_status = {
 					focus = "list",
