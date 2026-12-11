@@ -69,7 +69,7 @@ return {
 		{
 			"<leader>o",
 			function()
-				vim.cmd("Oil " .. vim.fn.expand("%:p:h"))
+				require("oil").open()
 			end,
 			desc = "Oil",
 		},
