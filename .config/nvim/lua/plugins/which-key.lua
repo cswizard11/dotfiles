@@ -1,6 +1,8 @@
 return {
 	"folke/which-key.nvim",
-	dependencies = { "nvim-mini/mini.icons" },
+	dependencies = {
+		{ "nvim-mini/mini.icons", opts = {} },
+	},
 	event = "VeryLazy",
 	opts = {},
 	keys = {
