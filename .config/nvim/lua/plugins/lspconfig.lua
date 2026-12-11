@@ -7,8 +7,6 @@ return {
 		"WhoIsSethDaniel/mason-tool-installer.nvim",
 	},
 	config = function()
-		local coq = require("coq")
-
 		local function load_servers()
 			local uv = vim.uv or vim.loop
 			local path = vim.fn.stdpath("config") .. "/lua/lsp/servers"
@@ -67,14 +65,14 @@ return {
 		local enabled = {}
 
 		for name, config in pairs(servers) do
-			vim.lsp.config(name, coq.lsp_ensure_capabilities(config))
+			vim.lsp.config(name, config)
 			vim.lsp.enable(name)
 			enabled[name] = true
 		end
 
 		for _, name in ipairs(mason_lspconfig.get_installed_servers()) do
 			if not enabled[name] then
-				vim.lsp.config(name, coq.lsp_ensure_capabilities({}))
+				vim.lsp.config(name, {})
 				vim.lsp.enable(name)
 				enabled[name] = true
 			end

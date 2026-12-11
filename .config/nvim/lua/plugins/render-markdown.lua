@@ -3,7 +3,7 @@ return {
 	dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
 	opts = {
 		completions = {
-			coq = {
+			lsp = {
 				enabled = true,
 			},
 		},
