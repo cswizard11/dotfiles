@@ -273,6 +273,19 @@ hl.window_rule({
     rounding    = 10,
 })
 
+-- Keep GTK file pickers clear of Waybar even after GTK saves a tiled size.
+for _, picker in ipairs({
+    { class = "^xdg-desktop-portal-gtk$" },
+    { class = "^firefox$", title = "^(File Upload|Open File|Save As|Select File|Choose File|Select Folder)$" },
+}) do
+    hl.window_rule({
+        match = picker,
+        float = true,
+        size = { "monitor_w*0.5", "monitor_h*0.75" },
+        center = true,
+    })
+end
+
 -- Picture-in-Picture: float it in the bottom right corner, unfocused
 hl.window_rule({
     match           = { title = "^(Picture-in-Picture)$" },
