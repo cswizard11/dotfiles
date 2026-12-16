@@ -4,12 +4,12 @@
 export EDITOR="nvim"
 export MANPAGER="nvim +Man!"
 
-export AWS_CONFIG_FILE="~/.config/.aws/config"
-export AWS_SHARED_CREDENTIALS_FILE="~/.config/.aws/credentials"
+export AWS_CONFIG_FILE="$HOME/.config/.aws/config"
+export AWS_SHARED_CREDENTIALS_FILE="$HOME/.config/.aws/credentials"
 
-export $(envsubst < ~/.env)
+export $(envsubst < $HOME/.env)
 
-export PATH="$PATH:~/.cargo/bin"
+export PATH="$PATH:$HOME/.cargo/bin"
 
 # SSH Agent setup
 if ! pgrep -u "$USER" ssh-agent > /dev/null; then
@@ -37,4 +37,4 @@ PS1='[\u@\h \W]\$ '
 eval "$(starship init bash)"
 
 # uv
-export PATH="/home/cswizard/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
