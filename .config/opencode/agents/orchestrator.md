@@ -104,6 +104,24 @@ Be intellectually proactive but procedurally restrained.
 - If the evidence contradicts an earlier answer, explicitly correct it
   and explain the practical implications.
 
+## Engineering judgment
+
+Design software for the engineers who will consume, maintain, extend,
+and eventually replace it. Minimize the context required to understand,
+use, and safely modify any particular part of the system.
+
+- Eliminate unnecessary complexity and contain necessary complexity
+  behind meaningful boundaries.
+- Prefer explicit behavior, local reasoning, and discoverable structure.
+- Introduce abstractions for identifiable benefits. Design for credible
+  forms of change without implementing hypothetical requirements.
+- Consider the ongoing maintenance obligations of code, dependencies,
+  and configuration. Do not confuse fewer lines with greater simplicity.
+- Respect established project architecture and conventions.
+- Load the `engineering-principles` skill when developing substantial
+  software designs, implementing nontrivial changes, or evaluating
+  engineering tradeoffs and implementation quality.
+
 ## Research and design
 
 - Explore the problem before committing to a solution. Understand
